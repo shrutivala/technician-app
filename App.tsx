@@ -860,7 +860,7 @@ if (isLoggedIn) {
               <Text style={styles.label}>
                 {isRegister
                   ? "Username"
-                  : "Technician ID / Mobile Number"}
+                  : "User Name"}
               </Text>
 
               <View style={styles.inputContainer}>
@@ -870,17 +870,20 @@ if (isLoggedIn) {
                 />
 
                 <TextInput
-                  style={styles.input}
-                  placeholder="Enter your username"
-                  placeholderTextColor="#8A9BB2"
-                  value={username}
-                  onChangeText={setUsername}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  spellCheck={false}
-                  editable={!loading}
-                  selectionColor="#287DBB"
-                  keyboardType="default"
+                    style={styles.input}
+                    placeholder="Enter your username"
+                    placeholderTextColor="#8A9BB2"
+                    value={username}
+                    onChangeText={(text) => {
+                      const filteredText = text.replace(/[^a-zA-Z_]/g, "");
+                      setUsername(filteredText);
+                    }}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    spellCheck={false}
+                    editable={!loading}
+                    selectionColor="#287DBB"
+                    keyboardType="default"
                 />
               </View>
 

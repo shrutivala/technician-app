@@ -1,4 +1,4 @@
-
+import WaveBackground from "./components/WaveBackground";
 import React from "react";
 import {
   View,

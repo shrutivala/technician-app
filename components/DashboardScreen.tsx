@@ -560,35 +560,26 @@ const openDialer = (mobile: string) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#F1F6FF",
+    backgroundColor: "#FFFFFF",
   },
 
   screen: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
 
   dashboardCard: {
     flex: 1,
     width: "100%",
-    maxWidth: 420,
     backgroundColor: "#FFFFFF",
     position: "relative",
     overflow: "hidden",
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: "#E4EDF7",
-    elevation: 5,
-    shadowColor: "#7799BB",
-    shadowOffset: {
-      width: 0,
-      height: 5,
-    },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
+    borderRadius: 0,
+    borderWidth: 0,
+    elevation: 0,
+    shadowOpacity: 0,
   },
 
   topWave: {
@@ -612,8 +603,8 @@ const styles = StyleSheet.create({
   dashboardContent: {
     flex: 1,
     zIndex: 1,
-    paddingHorizontal: 18,
-    paddingTop: 15,
+    paddingHorizontal: 15,
+    paddingTop: 12,
     paddingBottom: 8,
   },
 
@@ -883,12 +874,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
-    paddingHorizontal: 5,
-    paddingTop: 9,
-    paddingBottom: 8,
+    paddingHorizontal: 8,
+    paddingTop: 10,
+    paddingBottom: 10,
     minHeight: 70,
     borderTopWidth: 1,
-    borderTopColor: "#EDF0F5",
+    borderTopColor: "#E8EDF5",
     backgroundColor: "#FFFFFF",
   },
 
@@ -981,5 +972,5 @@ smallPhoneIcon: {
   position: "absolute",
   bottom: 7,
   right: 7,
-},
+}
 });
