@@ -188,10 +188,10 @@ export default function PartsScreen({
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: "#F1F6FF",
-  },
+      safeArea: {
+        flex: 1,
+        backgroundColor: "#FFFFFF",
+      },
   container: {
     flex: 1,
     backgroundColor: "#FFFFFF",
@@ -315,5 +315,11 @@ const styles = StyleSheet.create({
     textAlign: "center",
     color: "#8491A5",
     marginTop: 35,
+  },
+  screen: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
 });

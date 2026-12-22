@@ -170,10 +170,10 @@ export default function ProfileScreen({
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: "#F1F6FF",
-  },
+      safeArea: {
+        flex: 1,
+        backgroundColor: "#FFFFFF",
+      },
   container: {
     flex: 1,
     backgroundColor: "#FFFFFF",
@@ -334,5 +334,11 @@ const styles = StyleSheet.create({
     fontSize: 11,
     marginTop: 22,
     marginBottom: 12,
+  },
+  screen: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
 });
