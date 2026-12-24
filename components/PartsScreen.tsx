@@ -1,4 +1,3 @@
-
 import React, { useMemo, useState } from "react";
 import {
   View,
@@ -7,10 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  StatusBar,
 } from "react-native";
-
-import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
   ArrowLeft,
@@ -32,65 +28,35 @@ type Part = {
 };
 
 const sampleParts: Part[] = [
-  {
-    id: "1",
-    name: "Compressor",
-    code: "PRT-001",
-    quantity: 12,
-  },
-  {
-    id: "2",
-    name: "Cooling Fan",
-    code: "PRT-002",
-    quantity: 8,
-  },
-  {
-    id: "3",
-    name: "PCB Board",
-    code: "PRT-003",
-    quantity: 0,
-  },
-  {
-    id: "4",
-    name: "Temperature Sensor",
-    code: "PRT-004",
-    quantity: 5,
-  },
+  { id: "1", name: "Compressor", code: "PRT-001", quantity: 12 },
+  { id: "2", name: "Cooling Fan", code: "PRT-002", quantity: 8 },
+  { id: "3", name: "PCB Board", code: "PRT-003", quantity: 0 },
+  { id: "4", name: "Temperature Sensor", code: "PRT-004", quantity: 5 },
 ];
 
-export default function PartsScreen({
-  onBack,
-}: PartsScreenProps) {
+export default function PartsScreen({ onBack }: PartsScreenProps) {
   const [searchText, setSearchText] = useState("");
 
   const filteredParts = useMemo(() => {
+    const search = searchText.toLowerCase();
+
     return sampleParts.filter(
       (part) =>
-        part.name.toLowerCase().includes(searchText.toLowerCase()) ||
-        part.code.toLowerCase().includes(searchText.toLowerCase())
+        part.name.toLowerCase().includes(search) ||
+        part.code.toLowerCase().includes(search)
     );
   }, [searchText]);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar
-        backgroundColor="#F1F6FF"
-        barStyle="dark-content"
-      />
-
+    <View style={styles.screen}>
       <View style={styles.container}>
         <View style={styles.header}>
           <View>
             <Text style={styles.heading}>Parts</Text>
-            <Text style={styles.subtitle}>
-              Spare parts inventory
-            </Text>
+            <Text style={styles.subtitle}>Spare parts inventory</Text>
           </View>
 
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={onBack}
-          >
+          <TouchableOpacity style={styles.backButton} onPress={onBack}>
             <ArrowLeft size={22} color="#263B80" />
           </TouchableOpacity>
         </View>
@@ -109,24 +75,18 @@ export default function PartsScreen({
 
         <View style={styles.summaryCard}>
           <Package size={28} color="#FFFFFF" />
-
           <View>
-            <Text style={styles.summaryNumber}>
-              {sampleParts.length}
-            </Text>
-            <Text style={styles.summaryLabel}>
-              Total Parts
-            </Text>
+            <Text style={styles.summaryNumber}>{sampleParts.length}</Text>
+            <Text style={styles.summaryLabel}>Total Parts</Text>
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>
-          Available Parts
-        </Text>
+        <Text style={styles.sectionTitle}>Available Parts</Text>
 
         <ScrollView
-          showsVerticalScrollIndicator={false}
+          style={styles.list}
           contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
         >
           {filteredParts.length > 0 ? (
             filteredParts.map((part) => (
@@ -136,36 +96,20 @@ export default function PartsScreen({
                 </View>
 
                 <View style={styles.partDetails}>
-                  <Text style={styles.partName}>
-                    {part.name}
-                  </Text>
-
-                  <Text style={styles.partCode}>
-                    {part.code}
-                  </Text>
+                  <Text style={styles.partName}>{part.name}</Text>
+                  <Text style={styles.partCode}>{part.code}</Text>
 
                   <View style={styles.stockRow}>
                     {part.quantity > 0 ? (
-                      <CheckCircle
-                        size={14}
-                        color="#16865B"
-                      />
+                      <CheckCircle size={14} color="#16865B" />
                     ) : (
-                      <AlertCircle
-                        size={14}
-                        color="#D94B4B"
-                      />
+                      <AlertCircle size={14} color="#D94B4B" />
                     )}
 
                     <Text
                       style={[
                         styles.stockText,
-                        {
-                          color:
-                            part.quantity > 0
-                              ? "#16865B"
-                              : "#D94B4B",
-                        },
+                        { color: part.quantity > 0 ? "#16865B" : "#D94B4B" },
                       ]}
                     >
                       {part.quantity > 0
@@ -177,29 +121,25 @@ export default function PartsScreen({
               </View>
             ))
           ) : (
-            <Text style={styles.emptyText}>
-              No parts found
-            </Text>
+            <Text style={styles.emptyText}>No parts found</Text>
           )}
         </ScrollView>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-      safeArea: {
-        flex: 1,
-        backgroundColor: "#FFFFFF",
-      },
+  screen: {
+    flex: 1,
+    width: "100%",
+    backgroundColor: "#FFFFFF",
+  },
   container: {
     flex: 1,
+    width: "100%",
     backgroundColor: "#FFFFFF",
-    marginHorizontal: 12,
-    marginVertical: 8,
-    borderRadius: 18,
     padding: 18,
-    overflow: "hidden",
   },
   header: {
     flexDirection: "row",
@@ -266,8 +206,11 @@ const styles = StyleSheet.create({
     color: "#263B80",
     marginBottom: 12,
   },
+  list: {
+    flex: 1,
+  },
   listContent: {
-    paddingBottom: 20,
+    paddingBottom: 15,
   },
   partCard: {
     flexDirection: "row",
@@ -315,11 +258,5 @@ const styles = StyleSheet.create({
     textAlign: "center",
     color: "#8491A5",
     marginTop: 35,
-  },
-  screen: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 0,
-    paddingVertical: 0,
   },
 });
