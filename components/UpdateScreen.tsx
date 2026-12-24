@@ -155,25 +155,23 @@ export default function UpdatesScreen({
           </Svg>
         </View>
 
-        {/* HEADER */}
-        <View style={styles.header}>
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={onBack}
-            activeOpacity={0.7}
-          >
-            <ArrowLeft size={22} color="#263B80" />
-          </TouchableOpacity>
+       {/* HEADER */}
+<View style={styles.header}>
+  <View style={styles.headerText}>
+    <Text style={styles.title}>Updates</Text>
+    <Text style={styles.subtitle}>
+      Track your work progress
+    </Text>
+  </View>
 
-          <View style={styles.headerText}>
-            <Text style={styles.title}>Updates</Text>
-            <Text style={styles.subtitle}>
-              Track your work progress
-            </Text>
-          </View>
-
-          <View style={styles.headerRightSpace} />
-        </View>
+  <TouchableOpacity
+    style={styles.backButton}
+    onPress={onBack}
+    activeOpacity={0.7}
+  >
+    <ArrowLeft size={22} color="#263B80" />
+  </TouchableOpacity>
+</View>
 
         {/* MAIN SCROLL CONTENT */}
         <ScrollView
@@ -405,33 +403,34 @@ const styles = StyleSheet.create({
     zIndex: 0,
   },
 
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 15,
-    marginBottom: 20,
-    paddingHorizontal: 18,
-    zIndex: 1,
-  },
+header: {
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "space-between",
+  marginTop: 15,
+  marginBottom: 20,
+  paddingHorizontal: 18,
+  zIndex: 1,
+},
 
-  backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: 22,
-    backgroundColor: "#FFFFFF",
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "#E4EDF7",
-  },
+headerText: {
+  flex: 1,
+  marginRight: 12,
+},
 
-  headerText: {
-    flex: 1,
-    marginLeft: 12,
-  },
+backButton: {
+  width: 42,
+  height: 42,
+  borderRadius: 22,
+  backgroundColor: "#EEF1FA",
+  alignItems: "center",
+  justifyContent: "center",
+  borderWidth: 1,
+  borderColor: "#E4EDF7",
+},
 
   title: {
-    fontSize: 21,
+    fontSize: 25,
     fontWeight: "800",
     color: "#263B80",
   },
