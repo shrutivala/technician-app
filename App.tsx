@@ -21,6 +21,7 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from "react-native";
 
 import {
@@ -108,55 +109,66 @@ function PasswordField({
 // ============================================
 
 
-
 const GrumbleLogo = () => {
   return (
-    <View style={styles.technicianLogo}>
-
-      {/* ORIGINAL STYLE GRUMBLE SYMBOL */}
-      <Svg
-        width={90}
-        height={75}
-        viewBox="0 0 90 75"
-      >
-        {/* Top Grey Shape */}
-        <Path
-          d="M29 2 L49 14 L31 25 L12 36 L12 17 Z"
-          fill="#858585"
+      <View style={styles.technicianLogo}>
+        <Image
+            source={require("./assets/grumble-logo.png")}
+            style={styles.grumbleLogoImage}
+            resizeMode="contain"
         />
-
-        {/* Left Blue Shape */}
-        <Path
-          d="M12 17 L23 24 L23 49 L40 59 L40 74 L12 57 Z"
-          fill="#303D91"
-        />
-
-        {/* Center Grey Shape */}
-        <Path
-          d="M40 34 L60 22 L72 29 L52 42 L52 57 L40 50 Z"
-          fill="#858585"
-        />
-
-        {/* Right Blue Shape */}
-        <Path
-          d="M60 43 L72 36 L72 62 L60 70 Z"
-          fill="#303D91"
-        />
-      </Svg>
-
-      {/* GRUMBLE TEXT */}
-      <Text style={styles.grumbleLogoTitle}>
-        GRUMBLE
-      </Text>
-
-      {/* TAGLINE */}
-      <Text style={styles.grumbleLogoSubtitle}>
-        SWIFT SOLUTION
-      </Text>
-
-    </View>
+      </View>
   );
 };
+
+// const GrumbleLogo = () => {
+//   return (
+//     <View style={styles.technicianLogo}>
+//
+//       {/* ORIGINAL STYLE GRUMBLE SYMBOL */}
+//       <Svg
+//         width={90}
+//         height={75}
+//         viewBox="0 0 90 75"
+//       >
+//         {/* Top Grey Shape */}
+//         <Path
+//           d="M29 2 L49 14 L31 25 L12 36 L12 17 Z"
+//           fill="#858585"
+//         />
+//
+//         {/* Left Blue Shape */}
+//         <Path
+//           d="M12 17 L23 24 L23 49 L40 59 L40 74 L12 57 Z"
+//           fill="#303D91"
+//         />
+//
+//         {/* Center Grey Shape */}
+//         <Path
+//           d="M40 34 L60 22 L72 29 L52 42 L52 57 L40 50 Z"
+//           fill="#858585"
+//         />
+//
+//         {/* Right Blue Shape */}
+//         <Path
+//           d="M60 43 L72 36 L72 62 L60 70 Z"
+//           fill="#303D91"
+//         />
+//       </Svg>
+//
+//       {/* GRUMBLE TEXT */}
+//       <Text style={styles.grumbleLogoTitle}>
+//         GRUMBLE
+//       </Text>
+//
+//       {/* TAGLINE */}
+//       <Text style={styles.grumbleLogoSubtitle}>
+//         SWIFT SOLUTION
+//       </Text>
+//
+//     </View>
+//   );
+// };
 
 
 // ============================================
@@ -1200,34 +1212,20 @@ const styles = StyleSheet.create({
 
   // LOGO
 
- 
 
-technicianLogo: {
-  alignItems: "center",
-  justifyContent: "center",
-  width: "100%",
-  marginTop: 35,
-  marginBottom: 15,
-},
 
-grumbleLogoTitle: {
-  fontSize: 32,
-  fontWeight: "900",
-  color: "#303D91",
-  letterSpacing: -0.8,
-  marginTop: 0,
-  includeFontPadding: false,
-},
+  technicianLogo: {
+    alignItems: "center",
+    justifyContent: "center",
+    width: "100%",
+    marginTop: 55,
+    marginBottom: 15,
+  },
 
-grumbleLogoSubtitle: {
-  fontSize: 17,
-  fontWeight: "300",
-  color: "#858585",
-  letterSpacing: 2.2,
-  marginTop: 2,
-  includeFontPadding: false,
-},
-
+  grumbleLogoImage: {
+    width: 260,
+    height: 145,
+  },
 
 
   // HEADING
