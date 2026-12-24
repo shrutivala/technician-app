@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import WaveBackground from "../components/WaveBackground";
 import {
   View,
   Text,
@@ -14,6 +15,7 @@ import {
   Package,
   CheckCircle,
   AlertCircle,
+  Import,
 } from "lucide-react-native";
 
 type PartsScreenProps = {
@@ -50,6 +52,10 @@ export default function PartsScreen({ onBack }: PartsScreenProps) {
   return (
     <View style={styles.screen}>
       <View style={styles.container}>
+        {/* BACKGROUND WAVES */}
+    <View pointerEvents="none" style={styles.waveBackground}>
+      <WaveBackground />
+    </View>
         <View style={styles.header}>
           <View>
             <Text style={styles.heading}>Parts</Text>
@@ -72,7 +78,6 @@ export default function PartsScreen({ onBack }: PartsScreenProps) {
             onChangeText={setSearchText}
           />
         </View>
-
         <View style={styles.summaryCard}>
           <Package size={28} color="#FFFFFF" />
           <View>
@@ -133,14 +138,25 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     width: "100%",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F1F6FF",
   },
-  container: {
-    flex: 1,
-    width: "100%",
-    backgroundColor: "#FFFFFF",
-    padding: 18,
-  },
+container: {
+  flex: 1,
+  width: "100%",
+  backgroundColor: "#F1F6FF",
+  padding: 18,
+  position: "relative",
+  overflow: "hidden",
+},
+
+waveBackground: {
+  position: "absolute",
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  zIndex: 0,
+},
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -168,7 +184,7 @@ const styles = StyleSheet.create({
   searchContainer: {
     height: 49,
     borderRadius: 12,
-    backgroundColor: "#F7F9FD",
+    backgroundColor: "#F1F6FF",
     borderWidth: 1,
     borderColor: "#E6EBF3",
     flexDirection: "row",
@@ -215,7 +231,7 @@ const styles = StyleSheet.create({
   partCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F1F6FF",
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "#E8EDF5",

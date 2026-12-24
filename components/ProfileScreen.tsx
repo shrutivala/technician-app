@@ -1,4 +1,5 @@
 import React from "react";
+import WaveBackground from "../components/WaveBackground";
 import {
   View,
   Text,
@@ -30,6 +31,10 @@ export default function ProfileScreen({
   return (
     <View style={styles.screen}>
       <View style={styles.container}>
+        {/* BACKGROUND WAVES */}
+        <View pointerEvents="none" style={styles.waveBackground}>
+          <WaveBackground />
+        </View>
         <View style={styles.header}>
           <View>
             <Text style={styles.heading}>My Profile</Text>
@@ -153,8 +158,19 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     width: "100%",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F1F6FF",
     padding: 18,
+    position: "relative",
+    overflow: "hidden",
+  },
+
+  waveBackground: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 0,
   },
   header: {
     flexDirection: "row",
@@ -239,12 +255,21 @@ const styles = StyleSheet.create({
     color: "#263B80",
     marginBottom: 12,
   },
-  detailsCard: {
-    borderWidth: 1,
-    borderColor: "#E8EDF5",
-    borderRadius: 14,
-    paddingHorizontal: 14,
+detailsCard: {
+  backgroundColor: "#FFFFFF",
+  borderWidth: 1,
+  borderColor: "#E8EDF5",
+  borderRadius: 14,
+  paddingHorizontal: 14,
+  elevation: 2,
+  shadowColor: "#7799BB",
+  shadowOpacity: 0.06,
+  shadowRadius: 5,
+  shadowOffset: {
+    width: 0,
+    height: 2,
   },
+},
   detailRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -285,7 +310,7 @@ const styles = StyleSheet.create({
     borderColor: "#DCE4F2",
     borderRadius: 12,
     padding: 14,
-    marginTop: 20,
+    marginTop: 20, 
   },
   settingsText: {
     fontSize: 14,
