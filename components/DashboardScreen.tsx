@@ -1,10 +1,4 @@
-import HomeScreen from "./HomeScreen";
-import { Alert } from "react-native";
 
-
-import ProfileScreen from "./ProfileScreen";
-import PartsScreen from "./PartsScreen";
-import UpdatesScreen from "./UpdateScreen";
 import React, { useMemo, useState } from "react";
 
 import {
@@ -19,8 +13,12 @@ import {
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import Svg, { Path } from "react-native-svg";
+
+import HomeScreen from "./HomeScreen";
+import ProfileScreen from "./ProfileScreen";
+import PartsScreen from "./PartsScreen";
+import UpdatesScreen from "./UpdateScreen";
 
 import {
   ArrowLeft,
@@ -53,7 +51,15 @@ type DashboardScreenProps = {
   onBack: () => void;
   onLogout?: () => void;
   onTaskPress?: (task: Task) => void;
+  onNewComplaint: () => void;
 };
+
+type ActiveTab =
+  | "Tasks"
+  | "Updates"
+  | "Home"
+  | "Parts"
+  | "Profile";
 
 const sampleTasks: Task[] = [
   {
@@ -95,8 +101,6 @@ const filters: ("All" | TaskStatus)[] = [
   "Resolved",
 ];
 
-type ActiveTab = "Tasks" | "Updates" | "Home" | "Parts" | "Profile";
-
 function BottomNavigation({
   activeScreen,
   onChange,
@@ -106,31 +110,166 @@ function BottomNavigation({
 }) {
   return (
     <View style={styles.bottomNavigation}>
-      <TouchableOpacity style={styles.navItem} onPress={() => onChange("Tasks")} activeOpacity={0.7}>
-        <ClipboardList size={21} color={activeScreen === "Tasks" ? "#303D91" : "#9AA6B6"} />
-        <Text style={activeScreen === "Tasks" ? styles.activeNavText : styles.navText}>Tasks</Text>
+      <TouchableOpacity
+        style={styles.navItem}
+        onPress={() => onChange("Tasks")}
+        activeOpacity={0.7}
+      >
+        <ClipboardList
+          size={21}
+          color={activeScreen === "Tasks" ? "#303D91" : "#9AA6B6"}
+        />
+        <Text
+          style={
+            activeScreen === "Tasks"
+              ? styles.activeNavText
+              : styles.navText
+          }
+        >
+          Tasks
+        </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.navItem} onPress={() => onChange("Updates")} activeOpacity={0.7}>
-        <Bell size={21} color={activeScreen === "Updates" ? "#303D91" : "#9AA6B6"} />
-        <Text style={activeScreen === "Updates" ? styles.activeNavText : styles.navText}>Updates</Text>
+      <TouchableOpacity
+        style={styles.navItem}
+        onPress={() => onChange("Updates")}
+        activeOpacity={0.7}
+      >
+        <Bell
+          size={21}
+          color={activeScreen === "Updates" ? "#303D91" : "#9AA6B6"}
+        />
+        <Text
+          style={
+            activeScreen === "Updates"
+              ? styles.activeNavText
+              : styles.navText
+          }
+        >
+          Updates
+        </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.homeNavItem} onPress={() => onChange("Home")} activeOpacity={0.8}>
+      <TouchableOpacity
+        style={styles.homeNavItem}
+        onPress={() => onChange("Home")}
+        activeOpacity={0.8}
+      >
         <House size={22} color="#FFFFFF" />
         <Text style={styles.homeNavText}>Home</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.navItem} onPress={() => onChange("Parts")} activeOpacity={0.7}>
-        <Package size={21} color={activeScreen === "Parts" ? "#303D91" : "#9AA6B6"} />
-        <Text style={activeScreen === "Parts" ? styles.activeNavText : styles.navText}>Parts</Text>
+      <TouchableOpacity
+        style={styles.navItem}
+        onPress={() => onChange("Parts")}
+        activeOpacity={0.7}
+      >
+        <Package
+          size={21}
+          color={activeScreen === "Parts" ? "#303D91" : "#9AA6B6"}
+        />
+        <Text
+          style={
+            activeScreen === "Parts"
+              ? styles.activeNavText
+              : styles.navText
+          }
+        >
+          Parts
+        </Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.navItem} onPress={() => onChange("Profile")} activeOpacity={0.7}>
-        <User size={21} color={activeScreen === "Profile" ? "#303D91" : "#9AA6B6"} />
-        <Text style={activeScreen === "Profile" ? styles.activeNavText : styles.navText}>Profile</Text>
+      <TouchableOpacity
+        style={styles.navItem}
+        onPress={() => onChange("Profile")}
+        activeOpacity={0.7}
+      >
+        <User
+          size={21}
+          color={activeScreen === "Profile" ? "#303D91" : "#9AA6B6"}
+        />
+        <Text
+          style={
+            activeScreen === "Profile"
+              ? styles.activeNavText
+              : styles.navText
+          }
+        >
+          Profile
+        </Text>
       </TouchableOpacity>
     </View>
+  );
+}
+
+function BackgroundWaves() {
+  return (
+    <>
+      <View pointerEvents="none" style={styles.topWave}>
+        <Svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 350 125"
+          preserveAspectRatio="none"
+        >
+          <Path
+            d="M0 0 H350 V75 C260 65 220 25 170 0 Z"
+            fill="#E7F5FF"
+          />
+
+          <Path
+            d="M110 0 C180 20 220 80 350 110"
+            stroke="#B9E2F8"
+            strokeWidth={9}
+            fill="none"
+            opacity={0.65}
+          />
+
+          <Path
+            d="M135 0 C200 30 250 80 350 105"
+            stroke="#D0ECFC"
+            strokeWidth={5}
+            fill="none"
+          />
+
+          <Path
+            d="M0 85 C55 35 100 20 145 0"
+            stroke="#E1F1FC"
+            strokeWidth={2}
+            fill="none"
+          />
+        </Svg>
+      </View>
+
+      <View pointerEvents="none" style={styles.bottomWave}>
+        <Svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 350 100"
+          preserveAspectRatio="none"
+        >
+          <Path
+            d="M0 65 C100 35 160 15 240 30 C290 40 320 30 350 25 V100 H0 Z"
+            fill="#DDF1FC"
+          />
+
+          <Path
+            d="M0 75 C100 45 170 15 250 28 C300 35 325 30 350 20"
+            stroke="#8BC8EF"
+            strokeWidth={5}
+            fill="none"
+            opacity={0.8}
+          />
+
+          <Path
+            d="M0 90 C100 55 170 35 240 40 C290 45 320 35 350 30"
+            stroke="#C2E7FA"
+            strokeWidth={4}
+            fill="none"
+          />
+        </Svg>
+      </View>
+    </>
   );
 }
 
@@ -138,25 +277,31 @@ export default function DashboardScreen({
   onBack,
   onLogout,
   onTaskPress,
+  onNewComplaint,
 }: DashboardScreenProps) {
-const [activeScreen, setActiveScreen] = useState<ActiveTab>("Tasks");
+  const [activeScreen, setActiveScreen] =
+    useState<ActiveTab>("Tasks");
 
-  const [activeFilter, setActiveFilter] = useState<
-    "All" | TaskStatus
-  >("All");
+  const [activeFilter, setActiveFilter] =
+    useState<"All" | TaskStatus>("All");
+
   const [searchText, setSearchText] = useState("");
-const openMap = (address: string) => {
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
-  Linking.openURL(mapUrl).catch((error) => {
-    console.log("Unable to open Google Maps:", error);
-  });
-};
-const openDialer = (mobile: string) => {
-  Linking.openURL(`tel:${mobile}`).catch((error) => {
-    console.log("Unable to open dialer:", error);
-  });
-};
+  const openMap = (address: string) => {
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      address
+    )}`;
+
+    Linking.openURL(mapUrl).catch((error) => {
+      console.log("Unable to open Google Maps:", error);
+    });
+  };
+
+  const openDialer = (mobile: string) => {
+    Linking.openURL(`tel:${mobile}`).catch((error) => {
+      console.log("Unable to open dialer:", error);
+    });
+  };
 
   const filteredTasks = useMemo(() => {
     return sampleTasks.filter((task) => {
@@ -171,6 +316,7 @@ const openDialer = (mobile: string) => {
         task.customer.toLowerCase().includes(search) ||
         task.address.toLowerCase().includes(search) ||
         task.mobile.includes(search);
+
       return matchesFilter && matchesSearch;
     });
   }, [activeFilter, searchText]);
@@ -197,54 +343,246 @@ const openDialer = (mobile: string) => {
     }
   };
 
-  // Other tabs keep the same bottom navigation visible.
-  if (
-    activeScreen === "Updates" ||
-    activeScreen === "Parts" ||
-    activeScreen === "Profile" ||
-    activeScreen === "Home"
-  ) {
-    return (
-      <SafeAreaView style={styles.safeArea}>
-        <StatusBar
-          backgroundColor="#F1F6FF"
-          barStyle="dark-content"
-        />
+  const renderActiveScreen = () => {
+    switch (activeScreen) {
+      case "Home":
+        return (
+          <HomeScreen onNewComplaint={onNewComplaint} />
+        );
 
-        <View style={styles.tabScreenContainer}>
-          <View style={styles.tabContent}>
-  {activeScreen === "Home" && (
-    <HomeScreen />
-  )}
-
-  {activeScreen === "Updates" && (
-    <UpdatesScreen
-      onBack={() => setActiveScreen("Tasks")}
-    />
-  )}
-
-  {activeScreen === "Parts" && (
-    <PartsScreen
-      onBack={() => setActiveScreen("Tasks")}
-    />
-  )}
-
-  {activeScreen === "Profile" && (
-    <ProfileScreen
-      onBack={() => setActiveScreen("Tasks")}
-      onLogout={onLogout}
-    />
-  )}
-</View>
-
-          <BottomNavigation
-            activeScreen={activeScreen}
-            onChange={setActiveScreen}
+      case "Updates":
+        return (
+          <UpdatesScreen
+            onBack={() => setActiveScreen("Tasks")}
           />
-        </View>
-      </SafeAreaView>
-    );
-  }
+        );
+
+      case "Parts":
+        return (
+          <PartsScreen
+            onBack={() => setActiveScreen("Tasks")}
+          />
+        );
+
+      case "Profile":
+        return (
+          <ProfileScreen
+            onBack={() => setActiveScreen("Tasks")}
+            onLogout={onLogout}
+          />
+        );
+
+      default:
+        return (
+          <View style={styles.dashboardCard}>
+            <BackgroundWaves />
+
+            <View style={styles.dashboardContent}>
+              {/* HEADER */}
+              <View style={styles.header}>
+                <View>
+                  <Text style={styles.heading}>My Tasks</Text>
+                  <Text style={styles.subtitle}>
+                    તમારી ફરિયાદો
+                  </Text>
+                </View>
+
+                <View style={styles.headerActions}>
+                  <TouchableOpacity
+                    style={styles.notificationButton}
+                    onPress={() => setActiveScreen("Updates")}
+                  >
+                    <Bell size={21} color="#263B80" />
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.backButton}
+                    onPress={onBack}
+                  >
+                    <ArrowLeft size={22} color="#263B80" />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* SEARCH */}
+              <View style={styles.searchContainer}>
+                <Search size={20} color="#8A97AA" />
+
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search tasks..."
+                  placeholderTextColor="#9AA6B6"
+                  value={searchText}
+                  onChangeText={setSearchText}
+                />
+
+                <TouchableOpacity style={styles.filterIcon}>
+                  <SlidersHorizontal
+                    size={20}
+                    color="#263B80"
+                  />
+                </TouchableOpacity>
+              </View>
+
+              {/* FILTERS */}
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={styles.filterScroll}
+                contentContainerStyle={styles.filterContainer}
+              >
+                {filters.map((filter) => (
+                  <TouchableOpacity
+                    key={filter}
+                    style={[
+                      styles.filterButton,
+                      activeFilter === filter &&
+                        styles.activeFilterButton,
+                    ]}
+                    onPress={() => setActiveFilter(filter)}
+                  >
+                    <Text
+                      style={[
+                        styles.filterText,
+                        activeFilter === filter &&
+                          styles.activeFilterText,
+                      ]}
+                    >
+                      {filter}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+
+              {/* TASK COUNT */}
+              <View style={styles.taskHeading}>
+                <Text style={styles.taskTitle}>
+                  Today's Tasks
+                </Text>
+
+                <Text style={styles.taskCount}>
+                  {filteredTasks.length} Tasks
+                </Text>
+              </View>
+
+              {/* TASK LIST */}
+              <ScrollView
+                style={styles.taskList}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.taskListContent}
+              >
+                {filteredTasks.length > 0 ? (
+                  filteredTasks.map((task) => (
+                    <TouchableOpacity
+                      key={task.id}
+                      style={styles.taskCard}
+                      activeOpacity={0.8}
+                      onPress={() => onTaskPress?.(task)}
+                    >
+                      <View style={styles.taskTopRow}>
+                        <Text style={styles.taskId}>
+                          {task.id}
+                        </Text>
+
+                        <View
+                          style={[
+                            styles.priorityBadge,
+                            getPriorityStyle(task.priority),
+                          ]}
+                        >
+                          <Text style={styles.priorityText}>
+                            {task.priority}
+                          </Text>
+                        </View>
+                      </View>
+
+                      <Text style={styles.customerName}>
+                        {task.customer}
+                      </Text>
+
+                      {/* ADDRESS AND CALL */}
+                      <View style={styles.addressCallRow}>
+                        <TouchableOpacity
+                          style={styles.addressButton}
+                          activeOpacity={0.7}
+                          onPress={() => openMap(task.address)}
+                        >
+                          <MapPin size={16} color="#E05252" />
+
+                          <Text style={styles.infoText}>
+                            {task.address}
+                          </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={styles.callButton}
+                          activeOpacity={0.7}
+                          onPress={() => openDialer(task.mobile)}
+                        >
+                          <PhoneCall size={18} color="#FFFFFF" />
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={styles.homeCallButton}
+                          activeOpacity={0.7}
+                          onPress={() =>
+                            openDialer(task.residenceMobile)
+                          }
+                        >
+                          <House size={17} color="#FFFFFF" />
+
+                          <PhoneCall
+                            size={10}
+                            color="#FFFFFF"
+                            style={styles.smallPhoneIcon}
+                          />
+                        </TouchableOpacity>
+                      </View>
+
+                      {/* TASK FOOTER */}
+                      <View style={styles.taskBottomRow}>
+                        <View style={styles.taskType}>
+                          <Text style={styles.taskTypeText}>
+                            {task.type}
+                          </Text>
+                        </View>
+
+                        <View
+                          style={[
+                            styles.statusBadge,
+                            getStatusStyle(task.status),
+                          ]}
+                        >
+                          <Text style={styles.statusText}>
+                            {task.status}
+                          </Text>
+                        </View>
+
+                        <ChevronRight
+                          size={19}
+                          color="#8A97AA"
+                        />
+                      </View>
+                    </TouchableOpacity>
+                  ))
+                ) : (
+                  <View style={styles.emptyContainer}>
+                    <ClipboardList
+                      size={42}
+                      color="#A5B4C8"
+                    />
+
+                    <Text style={styles.emptyText}>
+                      No tasks found
+                    </Text>
+                  </View>
+                )}
+              </ScrollView>
+            </View>
+          </View>
+        );
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -253,305 +591,15 @@ const openDialer = (mobile: string) => {
         barStyle="dark-content"
       />
 
-      <View style={styles.screen}>
-        <View style={styles.dashboardCard}>
-
-          {/* TOP WAVES */}
-
-          <View
-            pointerEvents="none"
-            style={styles.topWave}
-          >
-            <Svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 350 125"
-              preserveAspectRatio="none"
-            >
-              <Path
-                d="M0 0 H350 V75 C260 65 220 25 170 0 Z"
-                fill="#E7F5FF"
-              />
-
-              <Path
-                d="M110 0 C180 20 220 80 350 110"
-                stroke="#B9E2F8"
-                strokeWidth={9}
-                fill="none"
-                opacity={0.65}
-              />
-
-              <Path
-                d="M135 0 C200 30 250 80 350 105"
-                stroke="#D0ECFC"
-                strokeWidth={5}
-                fill="none"
-              />
-
-              <Path
-                d="M0 85 C55 35 100 20 145 0"
-                stroke="#E1F1FC"
-                strokeWidth={2}
-                fill="none"
-              />
-            </Svg>
-          </View>
-
-          {/* DASHBOARD CONTENT */}
-
-          <View style={styles.dashboardContent}>
-
-            {/* HEADER */}
-
-            <View style={styles.header}>
-              <View>
-                <Text style={styles.heading}>
-                  My Tasks
-                </Text>
-
-                <Text style={styles.subtitle}>
-                  તમારી ફરિયાદો
-                </Text>
-              </View>
-
-              <View style={styles.headerActions}>
-                <TouchableOpacity
-                  style={styles.notificationButton}
-                  onPress={() => {}}
-                >
-                  <Bell size={21} color="#263B80" />
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.backButton}
-                  onPress={onBack}
-                >
-                  <ArrowLeft size={22} color="#263B80" />
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            {/* SEARCH */}
-
-            <View style={styles.searchContainer}>
-              <Search size={20} color="#8A97AA" />
-
-              <TextInput
-                style={styles.searchInput}
-                placeholder="Search tasks..."
-                placeholderTextColor="#9AA6B6"
-                value={searchText}
-                onChangeText={setSearchText}
-              />
-
-              <TouchableOpacity style={styles.filterIcon}>
-                <SlidersHorizontal
-                  size={20}
-                  color="#263B80"
-                />
-              </TouchableOpacity>
-            </View>
-
-            {/* FILTER TABS */}
-
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={styles.filterScroll}
-              contentContainerStyle={styles.filterContainer}
-            >
-              {filters.map((filter) => (
-                <TouchableOpacity
-                  key={filter}
-                  style={[
-                    styles.filterButton,
-                    activeFilter === filter &&
-                      styles.activeFilterButton,
-                  ]}
-                  onPress={() => setActiveFilter(filter)}
-                >
-                  <Text
-                    style={[
-                      styles.filterText,
-                      activeFilter === filter &&
-                        styles.activeFilterText,
-                    ]}
-                  >
-                    {filter}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-
-            {/* TASK COUNT */}
-
-            <View style={styles.taskHeading}>
-              <Text style={styles.taskTitle}>
-                Today's Tasks
-              </Text>
-
-              <Text style={styles.taskCount}>
-                {filteredTasks.length} Tasks
-              </Text>
-            </View>
-
-            {/* TASK LIST */}
-
-            <ScrollView
-              style={styles.taskList}
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={styles.taskListContent}
-            >
-              {filteredTasks.length > 0 ? (
-                filteredTasks.map((task) => (
-                  <TouchableOpacity
-                    key={task.id}
-                    style={styles.taskCard}
-                    activeOpacity={0.8}
-                    onPress={() => onTaskPress?.(task)}
-                  >
-                    <View style={styles.taskTopRow}>
-                      <Text style={styles.taskId}>
-                        {task.id}
-                      </Text>
-
-                      <View
-                        style={[
-                          styles.priorityBadge,
-                          getPriorityStyle(task.priority),
-                        ]}
-                      >
-                        <Text style={styles.priorityText}>
-                          {task.priority}
-                        </Text>
-                      </View>
-                    </View>
-
-                 <Text style={styles.customerName}>
-  {task.customer}
-</Text>
-
-{/* Address with Map and Call */}
-<View style={styles.addressCallRow}>
-  <TouchableOpacity
-    style={styles.addressButton}
-    activeOpacity={0.7}
-    onPress={() => openMap(task.address)}
-  >
-    <MapPin size={16} color="#E05252" />
-
-    <Text style={styles.infoText}>
-      {task.address}
-    </Text>
-  </TouchableOpacity>
-
-  {/* Personal Mobile Call */}
-  <TouchableOpacity
-    style={styles.callButton}
-    activeOpacity={0.7}
-    onPress={() => openDialer(task.mobile)}
-  >
-    <PhoneCall size={18} color="#FFFFFF" />
-  </TouchableOpacity>
-
-  {/* Residence Number Call */}
-  <TouchableOpacity
-    style={styles.homeCallButton}
-    activeOpacity={0.7}
-    onPress={() => openDialer(task.residenceMobile)}
-  >
-    <House size={17} color="#FFFFFF" />
-    <PhoneCall
-      size={10}
-      color="#FFFFFF"
-      style={styles.smallPhoneIcon}
-    />
-  </TouchableOpacity>
-</View>
-                    
-
-                    <View style={styles.taskBottomRow}>
-                      <View style={styles.taskType}>
-                        <Text style={styles.taskTypeText}>
-                          {task.type}
-                        </Text>
-                      </View>
-
-                      <View
-                        style={[
-                          styles.statusBadge,
-                          getStatusStyle(task.status),
-                        ]}
-                      >
-                        <Text style={styles.statusText}>
-                          {task.status}
-                        </Text>
-                      </View>
-
-                      <ChevronRight
-                        size={19}
-                        color="#8A97AA"
-                      />
-                    </View>
-                  </TouchableOpacity>
-                ))
-              ) : (
-                <View style={styles.emptyContainer}>
-                  <ClipboardList
-                    size={42}
-                    color="#A5B4C8"
-                  />
-
-                  <Text style={styles.emptyText}>
-                    No tasks found
-                  </Text>
-                </View>
-              )}
-            </ScrollView>
-
-            {/* BOTTOM NAVIGATION */}
-            <BottomNavigation
-              activeScreen={activeScreen}
-              onChange={setActiveScreen}
-            />
-
-          </View>
-
-          {/* BOTTOM WAVES */}
-
-          <View
-            pointerEvents="none"
-            style={styles.bottomWave}
-          >
-            <Svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 350 100"
-              preserveAspectRatio="none"
-            >
-              <Path
-                d="M0 65 C100 35 160 15 240 30 C290 40 320 30 350 25 V100 H0 Z"
-                fill="#DDF1FC"
-              />
-
-              <Path
-                d="M0 75 C100 45 170 15 250 28 C300 35 325 30 350 20"
-                stroke="#8BC8EF"
-                strokeWidth={5}
-                fill="none"
-                opacity={0.8}
-              />
-
-              <Path
-                d="M0 90 C100 55 170 35 240 40 C290 45 320 35 350 30"
-                stroke="#C2E7FA"
-                strokeWidth={4}
-                fill="none"
-              />
-            </Svg>
-          </View>
-
+      <View style={styles.screenContainer}>
+        <View style={styles.tabContent}>
+          {renderActiveScreen()}
         </View>
+
+        <BottomNavigation
+          activeScreen={activeScreen}
+          onChange={setActiveScreen}
+        />
       </View>
     </SafeAreaView>
   );
@@ -560,26 +608,25 @@ const openDialer = (mobile: string) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F1F6FF",
   },
 
-  screen: {
+  screenContainer: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 0,
-    paddingVertical: 0,
+    backgroundColor: "#F1F6FF",
+  },
+
+  tabContent: {
+    flex: 1,
+    minHeight: 0,
   },
 
   dashboardCard: {
     flex: 1,
     width: "100%",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F1F6FF",
     position: "relative",
     overflow: "hidden",
-    borderRadius: 0,
-    borderWidth: 0,
-    elevation: 0,
-    shadowOpacity: 0,
   },
 
   topWave: {
@@ -602,6 +649,7 @@ const styles = StyleSheet.create({
 
   dashboardContent: {
     flex: 1,
+    minHeight: 0,
     zIndex: 1,
     paddingHorizontal: 15,
     paddingTop: 12,
@@ -732,10 +780,11 @@ const styles = StyleSheet.create({
 
   taskList: {
     flex: 1,
+    minHeight: 0,
   },
 
   taskListContent: {
-    paddingBottom: 15,
+    paddingBottom: 90,
   },
 
   taskCard: {
@@ -799,12 +848,6 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
 
-  address: {
-    fontSize: 12,
-    color: "#8491A5",
-    marginBottom: 13,
-  },
-
   taskBottomRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -861,34 +904,75 @@ const styles = StyleSheet.create({
     color: "#8491A5",
   },
 
-  tabScreenContainer: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
+  addressCallRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 5,
+    marginBottom: 10,
   },
 
-  tabContent: {
+  addressButton: {
     flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    marginRight: 10,
+  },
+
+  infoText: {
+    fontSize: 12,
+    color: "#8491A5",
+    flexShrink: 1,
+  },
+
+  callButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 20,
+    backgroundColor: "#263B80",
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 3,
+  },
+
+  homeCallButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 20,
+    backgroundColor: "#16865B",
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 7,
+    elevation: 3,
+  },
+
+  smallPhoneIcon: {
+    position: "absolute",
+    bottom: 7,
+    right: 7,
   },
 
   bottomNavigation: {
+    height: 70,
+    flexShrink: 0,
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
     paddingHorizontal: 8,
-    paddingTop: 10,
-    paddingBottom: 10,
-    minHeight: 70,
+    paddingVertical: 0,
     borderTopWidth: 1,
     borderTopColor: "#E8EDF5",
     backgroundColor: "#FFFFFF",
+    zIndex: 5,
   },
 
   navItem: {
+    flex: 1,
+    height: 60,
     alignItems: "center",
     justifyContent: "center",
     gap: 4,
-    flex: 1,
-    minHeight: 50,
   },
 
   activeNavText: {
@@ -918,59 +1002,4 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontWeight: "700",
   },
-  infoRow: {
-  flexDirection: "row",
-  alignItems: "center",
-  marginTop: 5,
-  marginBottom: 5,
-  gap: 7,
-},
-
-infoText: {
-  fontSize: 12,
-  color: "#8491A5",
-  flexShrink: 1,
-},
-addressCallRow: {
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "space-between",
-  marginTop: 5,
-  marginBottom: 10,
-},
-
-addressButton: {
-  flex: 1,
-  flexDirection: "row",
-  alignItems: "center",
-  gap: 7,
-  marginRight: 10,
-},
-
-callButton: {
-  width: 38,
-  height: 38,
-  borderRadius: 20,
-  backgroundColor: "#263B80",
-  justifyContent: "center",
-  alignItems: "center",
-  elevation: 3,
-},
-
-homeCallButton: {
-  width: 38,
-  height: 38,
-  borderRadius: 20,
-  backgroundColor: "#16865B",
-  justifyContent: "center",
-  alignItems: "center",
-  marginLeft: 7,
-  elevation: 3,
-},
-
-smallPhoneIcon: {
-  position: "absolute",
-  bottom: 7,
-  right: 7,
-}
 });

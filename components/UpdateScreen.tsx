@@ -7,9 +7,10 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
-  StatusBar,
 } from "react-native";
+
 import Svg, { Path } from "react-native-svg";
+
 import {
   ArrowLeft,
   Search,
@@ -19,7 +20,6 @@ import {
   ClipboardList,
   CalendarDays,
 } from "lucide-react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 type JobStatus = "Resolved" | "Pending" | "In Progress";
 
@@ -76,6 +76,8 @@ const sampleUpdates: JobUpdate[] = [
   },
 ];
 
+const filters = ["All", "Resolved", "Pending", "In Progress"];
+
 export default function UpdatesScreen({
   onBack,
 }: UpdatesScreenProps) {
@@ -89,17 +91,18 @@ export default function UpdatesScreen({
         job.id.toLowerCase().includes(search.toLowerCase());
 
       const matchesFilter =
-        selectedFilter === "All" ||
-        job.status === selectedFilter;
+        selectedFilter === "All" || job.status === selectedFilter;
 
       return matchesSearch && matchesFilter;
     });
   }, [search, selectedFilter]);
 
   const total = sampleUpdates.length;
+
   const completed = sampleUpdates.filter(
     (job) => job.status === "Resolved"
   ).length;
+
   const pending = sampleUpdates.filter(
     (job) => job.status === "Pending"
   ).length;
@@ -127,14 +130,10 @@ export default function UpdatesScreen({
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar
-        backgroundColor="#F1F6FF"
-        barStyle="dark-content"
-      />
-
+    <View style={styles.screen}>
       <View style={styles.container}>
-        {/* TOP WAVE */}
+
+        {/* TOP WAVES */}
         <View pointerEvents="none" style={styles.topWave}>
           <Svg
             width="100%"
@@ -146,6 +145,7 @@ export default function UpdatesScreen({
               d="M0 0 H350 V75 C260 65 220 25 170 0 Z"
               fill="#E7F5FF"
             />
+
             <Path
               d="M110 0 C180 20 220 80 350 110"
               stroke="#B9E2F8"
@@ -160,50 +160,73 @@ export default function UpdatesScreen({
           <TouchableOpacity
             style={styles.backButton}
             onPress={onBack}
+            activeOpacity={0.7}
           >
-            <ArrowLeft size={21} color="#123B8A" />
+            <ArrowLeft size={22} color="#263B80" />
           </TouchableOpacity>
 
           <View style={styles.headerText}>
-            <Text style={styles.title}>Job Updates</Text>
+            <Text style={styles.title}>Updates</Text>
             <Text style={styles.subtitle}>
               Track your work progress
             </Text>
           </View>
+
+          <View style={styles.headerRightSpace} />
         </View>
 
+        {/* MAIN SCROLL CONTENT */}
         <ScrollView
-          showsVerticalScrollIndicator={false}
+          style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
         >
-          {/* SUMMARY */}
-          <Text style={styles.sectionTitle}>
-            Overview
-          </Text>
+          {/* OVERVIEW */}
+          <Text style={styles.sectionTitle}>Overview</Text>
 
+          {/* SUMMARY CARDS */}
           <View style={styles.summaryRow}>
             <View style={styles.summaryCard}>
               <ClipboardList size={23} color="#287DBB" />
-              <Text style={styles.summaryNumber}>{total}</Text>
-              <Text style={styles.summaryLabel}>Total Jobs</Text>
+
+              <Text style={styles.summaryNumber}>
+                {total}
+              </Text>
+
+              <Text style={styles.summaryLabel}>
+                Total Jobs
+              </Text>
             </View>
 
             <View style={styles.summaryCard}>
               <CheckCircle2 size={23} color="#219653" />
-              <Text style={styles.summaryNumber}>{completed}</Text>
-              <Text style={styles.summaryLabel}>Completed</Text>
+
+              <Text style={styles.summaryNumber}>
+                {completed}
+              </Text>
+
+              <Text style={styles.summaryLabel}>
+                Completed
+              </Text>
             </View>
 
             <View style={styles.summaryCard}>
               <Clock size={23} color="#D98924" />
-              <Text style={styles.summaryNumber}>{pending}</Text>
-              <Text style={styles.summaryLabel}>Pending</Text>
+
+              <Text style={styles.summaryNumber}>
+                {pending}
+              </Text>
+
+              <Text style={styles.summaryLabel}>
+                Pending
+              </Text>
             </View>
           </View>
 
           {/* SEARCH */}
           <View style={styles.searchBox}>
             <Search size={19} color="#7890AC" />
+
             <TextInput
               style={styles.searchInput}
               placeholder="Search customer or job ID..."
@@ -219,47 +242,48 @@ export default function UpdatesScreen({
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.filterContainer}
           >
-            {["All", "Resolved", "Pending", "In Progress"].map(
-              (filter) => (
-                <TouchableOpacity
-                  key={filter}
+            {filters.map((filter) => (
+              <TouchableOpacity
+                key={filter}
+                style={[
+                  styles.filterButton,
+                  selectedFilter === filter && styles.activeFilter,
+                ]}
+                onPress={() => setSelectedFilter(filter)}
+                activeOpacity={0.7}
+              >
+                <Text
                   style={[
-                    styles.filterButton,
-                    selectedFilter === filter &&
-                      styles.activeFilter,
+                    styles.filterText,
+                    selectedFilter === filter && styles.activeFilterText,
                   ]}
-                  onPress={() => setSelectedFilter(filter)}
                 >
-                  <Text
-                    style={[
-                      styles.filterText,
-                      selectedFilter === filter &&
-                        styles.activeFilterText,
-                    ]}
-                  >
-                    {filter}
-                  </Text>
-                </TouchableOpacity>
-              )
-            )}
+                  {filter}
+                </Text>
+              </TouchableOpacity>
+            ))}
           </ScrollView>
 
-          {/* RECENT UPDATES */}
+          {/* RECENT UPDATES HEADER */}
           <View style={styles.listHeader}>
             <Text style={styles.sectionTitle}>
               Recent Updates
             </Text>
+
             <Text style={styles.countText}>
               {filteredUpdates.length} Jobs
             </Text>
           </View>
 
+          {/* JOB LIST */}
           {filteredUpdates.length === 0 ? (
             <View style={styles.emptyState}>
               <ClipboardList size={35} color="#94A3B8" />
+
               <Text style={styles.emptyTitle}>
                 No updates found
               </Text>
+
               <Text style={styles.emptySubtitle}>
                 Try another search or filter
               </Text>
@@ -276,6 +300,7 @@ export default function UpdatesScreen({
                     <Text style={styles.customerName}>
                       {job.customer}
                     </Text>
+
                     <Text style={styles.jobId}>
                       {job.id} · {job.jobType}
                     </Text>
@@ -285,18 +310,17 @@ export default function UpdatesScreen({
                     style={[
                       styles.statusBadge,
                       {
-                        backgroundColor: getStatusBackground(
-                          job.status
-                        ),
+                        backgroundColor: getStatusBackground(job.status),
                       },
                     ]}
                   >
                     <Text
-                      style={{
-                        color: getStatusColor(job.status),
-                        fontSize: 10,
-                        fontWeight: "700",
-                      }}
+                      style={[
+                        styles.statusText,
+                        {
+                          color: getStatusColor(job.status),
+                        },
+                      ]}
                     >
                       {job.status}
                     </Text>
@@ -313,10 +337,8 @@ export default function UpdatesScreen({
                   </Text>
 
                   <View style={styles.dateRow}>
-                    <CalendarDays
-                      size={13}
-                      color="#8294AA"
-                    />
+                    <CalendarDays size={13} color="#8294AA" />
+
                     <Text style={styles.dateText}>
                       {job.date}
                     </Text>
@@ -326,10 +348,10 @@ export default function UpdatesScreen({
             ))
           )}
 
-          <View style={{ height: 25 }} />
+          <View style={{ height: 20 }} />
         </ScrollView>
 
-        {/* BOTTOM WAVE */}
+        {/* BOTTOM WAVES */}
         <View
           pointerEvents="none"
           style={styles.bottomWave}
@@ -344,6 +366,7 @@ export default function UpdatesScreen({
               d="M0 65 C100 35 160 15 240 30 C290 40 320 30 350 25 V100 H0 Z"
               fill="#DDF1FC"
             />
+
             <Path
               d="M0 75 C100 45 170 15 250 28 C300 35 325 30 350 20"
               stroke="#8BC8EF"
@@ -352,75 +375,101 @@ export default function UpdatesScreen({
             />
           </Svg>
         </View>
+
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  screen: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    width: "100%",
+    backgroundColor: "#F1F6FF",
   },
+
   container: {
     flex: 1,
+    width: "100%",
     backgroundColor: "#F1F6FF",
     position: "relative",
+    overflow: "hidden",
   },
+
   topWave: {
     position: "absolute",
     top: 0,
     left: 0,
     right: 0,
     height: 130,
+    zIndex: 0,
   },
+
   header: {
     flexDirection: "row",
     alignItems: "center",
+    marginTop: 15,
+    marginBottom: 20,
     paddingHorizontal: 18,
-    paddingTop: 12,
-    paddingBottom: 18,
     zIndex: 1,
   },
+
   backButton: {
-    width: 40,
-    height: 40,
+    width: 42,
+    height: 42,
     borderRadius: 22,
-    backgroundColor: "#EEF1FA",
-    justifyContent: "center",
+    backgroundColor: "#FFFFFF",
     alignItems: "center",
+    justifyContent: "center",
     borderWidth: 1,
-    borderColor: "#E0E5F2",
+    borderColor: "#E4EDF7",
   },
+
   headerText: {
-    marginLeft: 13,
+    flex: 1,
+    marginLeft: 12,
   },
+
   title: {
     fontSize: 21,
     fontWeight: "800",
-    color: "#12357D",
+    color: "#263B80",
   },
+
   subtitle: {
     fontSize: 12,
     color: "#7C91AE",
     marginTop: 3,
   },
+
+  headerRightSpace: {
+    width: 42,
+  },
+
+  scroll: {
+    flex: 1,
+    zIndex: 1,
+  },
+
   scrollContent: {
     paddingHorizontal: 18,
     paddingTop: 8,
-    paddingBottom: 25,
+    paddingBottom: 85,
   },
+
   sectionTitle: {
     fontSize: 16,
     fontWeight: "800",
     color: "#183C83",
     marginBottom: 13,
   },
+
   summaryRow: {
     flexDirection: "row",
     gap: 10,
     marginBottom: 22,
   },
+
   summaryCard: {
     flex: 1,
     minHeight: 112,
@@ -433,20 +482,26 @@ const styles = StyleSheet.create({
     shadowColor: "#7799BB",
     shadowOpacity: 0.08,
     shadowRadius: 5,
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
   },
+
   summaryNumber: {
     fontSize: 23,
     fontWeight: "800",
     color: "#183C83",
     marginTop: 5,
   },
+
   summaryLabel: {
     fontSize: 10,
     color: "#8294AA",
     marginTop: 3,
     fontWeight: "600",
   },
+
   searchBox: {
     height: 46,
     backgroundColor: "#FFFFFF",
@@ -458,16 +513,19 @@ const styles = StyleSheet.create({
     borderColor: "#E1EAF4",
     marginBottom: 15,
   },
+
   searchInput: {
     flex: 1,
     marginLeft: 9,
     fontSize: 12,
     color: "#183C83",
   },
+
   filterContainer: {
     gap: 8,
     paddingBottom: 20,
   },
+
   filterButton: {
     paddingHorizontal: 15,
     paddingVertical: 9,
@@ -476,29 +534,35 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#DFE9F3",
   },
+
   activeFilter: {
     backgroundColor: "#287DBB",
     borderColor: "#287DBB",
   },
+
   filterText: {
     fontSize: 11,
     color: "#647B98",
     fontWeight: "700",
   },
+
   activeFilterText: {
     color: "#FFFFFF",
   },
+
   listHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 5,
   },
+
   countText: {
     fontSize: 11,
     color: "#8294AA",
     fontWeight: "600",
   },
+
   jobCard: {
     backgroundColor: "#FFFFFF",
     borderRadius: 15,
@@ -510,12 +574,17 @@ const styles = StyleSheet.create({
     shadowColor: "#7799BB",
     shadowOpacity: 0.06,
     shadowRadius: 5,
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
   },
+
   jobTopRow: {
     flexDirection: "row",
     alignItems: "center",
   },
+
   jobIcon: {
     width: 39,
     height: 39,
@@ -524,31 +593,42 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+
   jobInfo: {
     flex: 1,
     marginLeft: 10,
   },
+
   customerName: {
     fontSize: 13,
     fontWeight: "800",
     color: "#183C83",
   },
+
   jobId: {
     fontSize: 10,
     color: "#8294AA",
     marginTop: 4,
   },
+
   statusBadge: {
     paddingHorizontal: 9,
     paddingVertical: 6,
     borderRadius: 15,
   },
+
+  statusText: {
+    fontSize: 10,
+    fontWeight: "700",
+  },
+
   description: {
     fontSize: 11,
     color: "#647B98",
     marginTop: 13,
     lineHeight: 17,
   },
+
   jobFooter: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -559,69 +639,50 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     gap: 8,
   },
+
   address: {
     flex: 1,
     fontSize: 10,
     color: "#8294AA",
   },
+
   dateRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
   },
+
   dateText: {
     fontSize: 9,
     color: "#8294AA",
   },
+
   emptyState: {
     backgroundColor: "#FFFFFF",
     borderRadius: 15,
     padding: 30,
     alignItems: "center",
   },
+
   emptyTitle: {
     fontSize: 14,
     fontWeight: "700",
     color: "#183C83",
     marginTop: 10,
   },
+
   emptySubtitle: {
     fontSize: 11,
     color: "#8294AA",
     marginTop: 5,
   },
+
   bottomWave: {
     position: "absolute",
     bottom: 0,
     left: 0,
     right: 0,
     height: 75,
-    zIndex: -1,
-  },
-  container: {
-    flex: 1,
-    width: "100%",
-    maxWidth: 420,
-    alignSelf: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: "#E4EDF7",
-    overflow: "hidden",
-
-    elevation: 5,
-    shadowColor: "#7799BB",
-    shadowOffset: {
-      width: 0,
-      height: 5,
-    },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-  },
-  screen: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 0,
-    paddingVertical: 0,
+    zIndex: 0,
   },
 });

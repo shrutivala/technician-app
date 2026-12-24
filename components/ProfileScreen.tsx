@@ -1,16 +1,11 @@
-
 import React from "react";
-
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  StatusBar,
 } from "react-native";
-
-import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
   ArrowLeft,
@@ -33,30 +28,24 @@ export default function ProfileScreen({
   onLogout,
 }: ProfileScreenProps) {
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar
-        backgroundColor="#F1F6FF"
-        barStyle="dark-content"
-      />
-
+    <View style={styles.screen}>
       <View style={styles.container}>
         <View style={styles.header}>
           <View>
             <Text style={styles.heading}>My Profile</Text>
-            <Text style={styles.subtitle}>
-              Technician information
-            </Text>
+            <Text style={styles.subtitle}>Technician information</Text>
           </View>
 
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={onBack}
-          >
+          <TouchableOpacity style={styles.backButton} onPress={onBack}>
             <ArrowLeft size={22} color="#263B80" />
           </TouchableOpacity>
         </View>
 
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={styles.scroll}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
           <View style={styles.profileCard}>
             <View style={styles.avatar}>
               <User size={42} color="#263B80" />
@@ -71,9 +60,7 @@ export default function ProfileScreen({
             </View>
           </View>
 
-          <Text style={styles.sectionTitle}>
-            Personal Information
-          </Text>
+          <Text style={styles.sectionTitle}>Personal Information</Text>
 
           <View style={styles.detailsCard}>
             <View style={styles.detailRow}>
@@ -82,9 +69,7 @@ export default function ProfileScreen({
               </View>
               <View style={styles.detailContent}>
                 <Text style={styles.label}>Full Name</Text>
-                <Text style={styles.value}>
-                  Technician Name
-                </Text>
+                <Text style={styles.value}>Technician Name</Text>
               </View>
             </View>
 
@@ -96,9 +81,7 @@ export default function ProfileScreen({
               </View>
               <View style={styles.detailContent}>
                 <Text style={styles.label}>Mobile Number</Text>
-                <Text style={styles.value}>
-                  +91 9876543210
-                </Text>
+                <Text style={styles.value}>+91 9876543210</Text>
               </View>
             </View>
 
@@ -110,9 +93,7 @@ export default function ProfileScreen({
               </View>
               <View style={styles.detailContent}>
                 <Text style={styles.label}>Email Address</Text>
-                <Text style={styles.value}>
-                  technician@example.com
-                </Text>
+                <Text style={styles.value}>technician@example.com</Text>
               </View>
             </View>
 
@@ -124,9 +105,7 @@ export default function ProfileScreen({
               </View>
               <View style={styles.detailContent}>
                 <Text style={styles.label}>Address</Text>
-                <Text style={styles.value}>
-                  Ahmedabad, Gujarat
-                </Text>
+                <Text style={styles.value}>Ahmedabad, Gujarat</Text>
               </View>
             </View>
 
@@ -138,18 +117,14 @@ export default function ProfileScreen({
               </View>
               <View style={styles.detailContent}>
                 <Text style={styles.label}>Employee Type</Text>
-                <Text style={styles.value}>
-                  Technician
-                </Text>
+                <Text style={styles.value}>Technician</Text>
               </View>
             </View>
           </View>
 
           <TouchableOpacity style={styles.settingsButton}>
             <Settings size={20} color="#263B80" />
-            <Text style={styles.settingsText}>
-              Settings
-            </Text>
+            <Text style={styles.settingsText}>Settings</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -165,23 +140,21 @@ export default function ProfileScreen({
           </Text>
         </ScrollView>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-      safeArea: {
-        flex: 1,
-        backgroundColor: "#FFFFFF",
-      },
+  screen: {
+    flex: 1,
+    width: "100%",
+    backgroundColor: "#FFFFFF",
+  },
   container: {
     flex: 1,
+    width: "100%",
     backgroundColor: "#FFFFFF",
-    marginHorizontal: 12,
-    marginVertical: 8,
-    borderRadius: 18,
     padding: 18,
-    overflow: "hidden",
   },
   header: {
     flexDirection: "row",
@@ -206,6 +179,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#EEF1FA",
     justifyContent: "center",
     alignItems: "center",
+  },
+  scroll: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 15,
   },
   profileCard: {
     alignItems: "center",
@@ -334,11 +313,5 @@ const styles = StyleSheet.create({
     fontSize: 11,
     marginTop: 22,
     marginBottom: 12,
-  },
-  screen: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 0,
-    paddingVertical: 0,
   },
 });
