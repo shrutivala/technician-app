@@ -53,9 +53,9 @@ export default function PartsScreen({ onBack }: PartsScreenProps) {
     <View style={styles.screen}>
       <View style={styles.container}>
         {/* BACKGROUND WAVES */}
-    <View pointerEvents="none" style={styles.waveBackground}>
-      <WaveBackground />
-    </View>
+        <View pointerEvents="none" style={styles.waveBackground}>
+          <WaveBackground />
+        </View>
         <View style={styles.header}>
           <View>
             <Text style={styles.heading}>Parts</Text>
@@ -140,23 +140,23 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "#F1F6FF",
   },
-container: {
-  flex: 1,
-  width: "100%",
-  backgroundColor: "#F1F6FF",
-  padding: 18,
-  position: "relative",
-  overflow: "hidden",
-},
+  container: {
+    flex: 1,
+    width: "100%",
+    backgroundColor: "#F1F6FF",
+    padding: 18,
+    position: "relative",
+    overflow: "hidden",
+  },
 
-waveBackground: {
-  position: "absolute",
-  top: 0,
-  left: 0,
-  right: 0,
-  bottom: 0,
-  zIndex: 0,
-},
+  waveBackground: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 0,
+  },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
