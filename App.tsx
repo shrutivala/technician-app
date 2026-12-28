@@ -886,10 +886,7 @@ if (isLoggedIn) {
                     placeholder="Enter your username"
                     placeholderTextColor="#8A9BB2"
                     value={username}
-                    onChangeText={(text) => {
-                      const filteredText = text.replace(/[^a-zA-Z_]/g, "");
-                      setUsername(filteredText);
-                    }}
+                    onChangeText={setUsername}
                     autoCapitalize="none"
                     autoCorrect={false}
                     spellCheck={false}
